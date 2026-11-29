@@ -203,7 +203,7 @@ Dev and `start` both listen on port **3010**.
 | `/an-extended-look`, `/trailer-1`, `/trailer-2` | Video pages |
 
 <p align="center">
-  <img src="assets/screens/home.png" alt="GTA Cat home" width="720">
+  <img src="assets/screens/web.png" alt="GTA Cat home" width="720">
 </p>
 
 <p align="center"><em>Home.</em></p>
