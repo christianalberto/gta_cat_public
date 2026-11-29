@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo-banner.png" alt="GTA CAT">
+  <img src="assets/logo-banner.png" alt="GTA CAT"  width="720">
 </p>
 
 <p align="center"><em>GTA Cat · two-panel menu, stacked scroll, and a Web3 checkout</em></p>
@@ -84,7 +84,11 @@ Back returns to the root. Each name scrolls to that character on `/only-in-catla
 | **Explore it all** | `/only-in-catland` from the top |
 
 <p align="center">
-  <img src="assets/screens/menu-desktop-personajes.png" alt="Characters submenu on desktop" width="720">
+  <img src="assets/screens/menu_cats1.png" alt="Characters submenu on desktop" width="720">
+</p>
+
+<p align="center">
+  <img src="assets/screens/menu_cats3.png" alt="Characters submenu on desktop" width="720">
 </p>
 
 <p align="center"><em>Characters, same desktop panel.</em></p>
@@ -148,6 +152,18 @@ What the pay step does:
 4. **Pay** sends `transfer` to `NEXT_PUBLIC_MERCH_WALLET` and waits for the receipt.
 5. A rejected signature, missing gas, or an empty balance each get their own message.
 6. **Disconnect** drops the session.
+
+<p align="center">
+  <img src="assets/screens/black.png" alt="Store" width="720">
+</p>
+
+<p align="center">
+  <img src="assets/screens/store.png" alt="Store" width="720">
+</p>
+
+<p align="center">
+  <img src="assets/screens/web3.png" alt="Web3" width="720">
+</p>
 
 <p align="center">
   <a href="https://wagmi.sh/"><img alt="wagmi docs" src="https://img.shields.io/badge/wagmi-docs-111111?style=flat&amp;logo=wagmi&amp;logoColor=white"></a>
