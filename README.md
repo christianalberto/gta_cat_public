@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo-banner.png" alt="GTA CAT"  width="720">
+  <img src="assets/logo-banner.png" alt="GTA CAT" width="720">
 </p>
 
-<p align="center"><em>GTA Cat · two-panel menu, stacked scroll, and a Web3 checkout</em></p>
+<p align="center"><em>GTA Cat · the Meow City website</em></p>
 
 <p align="center">
   <a href="https://www.gtacat.meme/"><img alt="Live site" src="https://img.shields.io/static/v1?label=Live&amp;message=gtacat.meme&amp;logo=vercel&amp;logoColor=white&amp;labelColor=111111&amp;color=ec4899"></a>
@@ -13,10 +13,7 @@
   <strong>See the site →</strong> <a href="https://www.gtacat.meme/">https://www.gtacat.meme/</a>
 </p>
 
-> **This public repo is a showcase** — README, screenshots, and docs.
-> **No application source** is included. The full source unlocks with a **$150** one-time sponsor (below).
-
-Landing site for **GTA Cat**. Full-screen home, a desktop menu in two panels, the Catland cast, a gallery, a store, and a wallet connection on checkout. Languages: **en**, **es**, **pt**.
+Website for **GTA Cat**: home, the Catland cast, a gallery, a store, and wallet checkout. Languages: **en**, **es**, **pt**.
 
 > Not financial advice. Legal text: [DISCLAIMER.md](DISCLAIMER.md).
 
@@ -38,19 +35,58 @@ Landing site for **GTA Cat**. Full-screen home, a desktop menu in two panels, th
 
 ---
 
+## The site
+
+| Route | Page |
+|-------|------|
+| `/` | Home |
+| `/only-in-catland` | Cast and places. Character slugs scroll to that section |
+| `/the-token` | Linked from the menu. `/the-coin` redirects there |
+| `/store`, `/store/checkout` | Store and checkout (wallet pay) |
+| `/media`, `/media/videos`, `/media/screenshots`, `/media/artwork-wallpapers` | Gallery and its tabs |
+| `/an-extended-look`, `/trailer-1`, `/trailer-2` | Video pages |
+
+No install needed. Open the live site:
+
+**→ [https://www.gtacat.meme/](https://www.gtacat.meme/)**
+
+| URL | Page |
+|-----|------|
+| [gtacat.meme](https://www.gtacat.meme/) | Home |
+| [gtacat.meme/only-in-catland](https://www.gtacat.meme/only-in-catland) | Only in Catland |
+| [gtacat.meme/the-token](https://www.gtacat.meme/the-token) | The token |
+| [gtacat.meme/store](https://www.gtacat.meme/store) | Store |
+| [gtacat.meme/media](https://www.gtacat.meme/media) | Gallery |
+
+<p align="center">
+  <img src="assets/screens/web.png" alt="GTA Cat home" width="720">
+</p>
+
+<p align="center"><em>Home.</em></p>
+
+<p align="center">
+  <img src="assets/screens/only-in-catland.png" alt="Only in Catland" width="720">
+</p>
+
+<p align="center"><em>Only in Catland.</em></p>
+
+<p align="center">
+  <img src="assets/screens/media.png" alt="Gallery" width="720">
+</p>
+
+<p align="center"><em>Gallery, Featured tab.</em></p>
+
+---
+
 ## Desktop menu
 
-On a wide viewport the menu is not a mobile list. It is a **full-screen panel in two columns**. The left column is the illustration (the VI crest, then the hovered item’s art). The right column is the navigation. It opens in 650 ms: the art from the left, the option column from the right. Each row fades in with a short delay. `Escape` closes the menu, or steps back one level when Characters is open. Page scroll is locked and focus stays inside the panel.
-
-Open it from the header button (`Open navigation menu`).
+Full-screen panel on wide screens: art on the left, options on the right. Open it from the header.
 
 <p align="center">
   <img src="assets/screens/menu-desktop.png" alt="GTA Cat desktop menu open" width="720">
 </p>
 
 <p align="center"><em>Desktop menu, root level.</em></p>
-
-### Root options
 
 | Option | What it does |
 |--------|----------------|
@@ -60,16 +96,12 @@ Open it from the header button (`Open navigation menu`).
 | **Store** | Goes to `/store`. |
 | **Gallery** | Goes to `/media`. |
 
-Two controls sit in the footer of the same panel. While one is open it replaces the option list:
-
 | Control | Options |
 |---------|---------|
 | **Language** | English, Español, Português |
 | **Motion** | High fidelity (animations, parallax, veils) or low fidelity (those effects off, for weaker devices) |
 
-### Characters
-
-Back returns to the root. Each name scrolls to that character on `/only-in-catland` (one long page; the slug only picks the section). Hovering a name swaps the left column to that cat’s art.
+Back returns to the root. Each name scrolls to that character on `/only-in-catland`. Hovering a name swaps the art on the left.
 
 | Name | Section |
 |------|---------|
@@ -84,14 +116,18 @@ Back returns to the root. Each name scrolls to that character on `/only-in-catla
 | **Explore it all** | `/only-in-catland` from the top |
 
 <p align="center">
-  <img src="assets/screens/menu_cats1.png" alt="Characters submenu on desktop" width="720">
+  <img src="assets/screens/menu_cats3.png" alt="Characters menu, Gatson" width="720">
 </p>
 
 <p align="center">
-  <img src="assets/screens/menu_cats3.png" alt="Characters submenu on desktop" width="720">
+  <img src="assets/screens/menu_cats1.png" alt="Characters menu, Bubbie" width="720">
 </p>
 
-<p align="center"><em>Characters, same desktop panel.</em></p>
+<p align="center">
+  <img src="assets/screens/menu_cats2.png" alt="Characters menu, Dre'Purr" width="720">
+</p>
+
+<p align="center"><em>Characters. The left art follows the name you hover.</em></p>
 
 Below 900 px the left column hides and the menu becomes full screen. The options stay the same.
 
@@ -101,41 +137,21 @@ Gallery has no submenu. `/media` has its own tabs: **Featured**, **Clips**, **Sh
 
 ## Effects
 
-### Opening poster
-
-The hero is a mosaic of shards, not one image. They start at opacity 0 and slightly scaled; the logo does too. GSAP waits until every image has `decode()`’d (8 second cap, so the screen does not stay black). Then shards, logo, bar, and chevron, in that order. On scroll, each shard has its own parallax (`y` and `scale`) from its depth, on a `ScrollTrigger` with `scrub`.
-
-### Top strip
-
-The fixed banner fades out after a short scroll and the header takes its place. Scroll back to the top and it returns.
-
-### Stacked layers
-
-Home is not one long normal scroll. `StackedSections` gives each block **100vh**, `position: sticky`, and a rising `z-index`. A dark veil goes from opacity 0 to 0.72 as the next layer enters (`scrub`). The last layer has no veil. Low fidelity does not register those `ScrollTrigger`s; the browser sticky stays.
-
-In order: poster, closing band, store drop, featured clip, trailer row, the car scene, and the story band.
-
-### Scroll-scrubbed video
-
-The car scene is not an `<img>`. `ScrollmationPlayer` decodes the mp4 with **WebCodecs + mp4box** in a worker (Comlink) and paints a canvas from the scroll progress. Browsers without WebCodecs fall back to `<video>`. Scrubbing is the scroll. There is no play button for that scene.
-
-### Loose parallax
-
-Outside the video engine, `useParallax()` reads `data-speed` and `data-scale` (the story band background and cards) and moves them slower than the scroll.
-
-### Smooth scroll
-
-Lenis runs on the GSAP ticker, so smooth scroll and `ScrollTrigger` share one clock. The open menu sets `data-lenis-prevent` so the wheel does not move the page behind it.
-
-### Menu motion
-
-On top of the two-panel slide: rows stagger in, the Characters level slides forward and back, and the left art crossfades (with a slow sway) when a character is previewed. Low fidelity and `prefers-reduced-motion` cut those transitions.
+| Effect | What it does |
+|--------|----------------|
+| Opening poster | Shard mosaic fades in, then each shard moves on its own as you scroll. |
+| Top strip | The fixed banner fades out on scroll and comes back at the top. |
+| Stacked layers | Home blocks stick to the screen and dim as the next one comes in. |
+| Scroll-scrubbed video | The car scene plays with the scroll, and falls back to a normal video. |
+| Parallax | Story-band art moves slower than the page. |
+| Smooth scroll | Lenis and GSAP share one clock. |
+| Menu motion | The two panels slide in, rows stagger, and the left art swaps on hover. |
 
 ---
 
 ## Web3 connection
 
-The wallet is wired for the store checkout, not as a site-wide login. `WalletProvider` wraps the app: wagmi, TanStack Query, and Reown AppKit. AppKit is created once in the browser.
+The wallet is for store checkout. `WalletProvider` wraps the site with wagmi, TanStack Query, and Reown AppKit.
 
 | Piece | Role |
 |-------|------|
@@ -144,9 +160,7 @@ The wallet is wired for the store checkout, not as a site-wide login. `WalletPro
 | **viem** | Address checks and token unit conversion |
 | **BNB Chain** | The only network. Chain id `56`. |
 
-What the pay step does:
-
-1. **Connect** opens the AppKit modal (`Connect`). This only works when `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` is set. In the Reown dashboard, allow `localhost` and the production domain. Without the id the button stays disabled.
+1. **Connect** opens the AppKit modal. It needs `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID`, with `localhost` and the production domain allowed in Reown.
 2. If the wallet is on another chain, the button switches it to **BNB Chain**.
 3. The client reads the ERC-20 `decimals` and `balanceOf` for the connected address.
 4. **Pay** sends `transfer` to `NEXT_PUBLIC_MERCH_WALLET` and waits for the receipt.
@@ -154,16 +168,18 @@ What the pay step does:
 6. **Disconnect** drops the session.
 
 <p align="center">
-  <img src="assets/screens/black.png" alt="Store" width="720">
+  <img src="assets/screens/black.png" alt="Store product" width="720">
 </p>
 
 <p align="center">
-  <img src="assets/screens/store.png" alt="Store" width="720">
+  <img src="assets/screens/store.png" alt="Checkout" width="720">
 </p>
 
 <p align="center">
-  <img src="assets/screens/web3.png" alt="Web3" width="720">
+  <img src="assets/screens/web3.png" alt="Connect wallet" width="720">
 </p>
+
+<p align="center"><em>Product, checkout, and the wallet modal.</em></p>
 
 <p align="center">
   <a href="https://wagmi.sh/"><img alt="wagmi docs" src="https://img.shields.io/badge/wagmi-docs-111111?style=flat&amp;logo=wagmi&amp;logoColor=white"></a>
@@ -188,37 +204,6 @@ What the pay step does:
 | **pnpm** | Package manager |
 
 Dev and `start` both listen on port **3010**.
-
----
-
-## Pages
-
-| Route | Page |
-|-------|------|
-| `/` | Home |
-| `/only-in-catland` | Cast and places. Character slugs scroll to that section |
-| `/the-token` | Linked from the menu. `/the-coin` redirects here |
-| `/store`, `/store/checkout` | Store and checkout (wallet pay) |
-| `/media`, `/media/videos`, `/media/screenshots`, `/media/artwork-wallpapers` | Gallery and its tabs |
-| `/an-extended-look`, `/trailer-1`, `/trailer-2` | Video pages |
-
-<p align="center">
-  <img src="assets/screens/web.png" alt="GTA Cat home" width="720">
-</p>
-
-<p align="center"><em>Home.</em></p>
-
-<p align="center">
-  <img src="assets/screens/only-in-catland.png" alt="Only in Catland" width="720">
-</p>
-
-<p align="center"><em>Only in Catland.</em></p>
-
-<p align="center">
-  <img src="assets/screens/media.png" alt="Gallery" width="720">
-</p>
-
-<p align="center"><em>Gallery, Featured tab.</em></p>
 
 ---
 
@@ -255,9 +240,7 @@ GOOGLE_SHEETS_SECRET=
 
 ## Source unlock
 
-This repo does **not** include the Next.js app, the locales, the video engine, the menu, or the wallet wiring.
-
-The private source unlocks with a **one-time $150** sponsor (not a subscription):
+The Next.js app is not in this repo. The private source unlocks with a **one-time $150** sponsor (not a subscription):
 
 1. Open [github.com/sponsors/christianalberto](https://github.com/sponsors/christianalberto?frequency=one-time&sponsor=christianalberto)
 2. Choose the **$150** one-time tier
@@ -287,14 +270,14 @@ Open [http://localhost:3010](http://localhost:3010).
 **Christian Alberto** — [github.com/christianalberto](https://github.com/christianalberto)
 
 - Live site: [gtacat.meme](https://www.gtacat.meme/)
-- This showcase: [github.com/christianalberto/gta_cat_public](https://github.com/christianalberto/gta_cat_public)
+- Repo: [github.com/christianalberto/gta_cat_public](https://github.com/christianalberto/gta_cat_public)
 - Sponsor ($150, source unlock): [github.com/sponsors/christianalberto](https://github.com/sponsors/christianalberto?frequency=one-time&sponsor=christianalberto)
 
 ---
 
 ## License
 
-MIT covers **this** public repo (the README, docs, and assets here).
+MIT covers the files in this repo.
 The application source is shared only after the sponsor payment, under the terms that come with that access.
 
 Legal text: [DISCLAIMER.md](DISCLAIMER.md).
