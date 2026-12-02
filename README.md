@@ -207,37 +207,6 @@ Dev and `start` both listen on port **3010**.
 
 ---
 
-## Environment variables
-
-Put these in `.env`. Names that start with `NEXT_PUBLIC_` are sent to the browser. `GOOGLE_SHEETS_SECRET` is not: only the order route on the server reads it.
-
-```env
-NEXT_PUBLIC_SITE_URL=https://www.gtacat.meme
-NEXT_PUBLIC_CHAIN_ID=56
-NEXT_PUBLIC_TOKEN_CONTRACT=
-NEXT_PUBLIC_MERCH_WALLET=
-NEXT_PUBLIC_GTACAT_USD=
-NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=
-NEXT_PUBLIC_VIDEO_CACHE_KEY=
-
-GOOGLE_SHEETS_WEBHOOK=
-GOOGLE_SHEETS_SECRET=
-```
-
-| Variable | What it does |
-|----------|----------------|
-| `NEXT_PUBLIC_SITE_URL` | Canonical URL. Also the URL AppKit reports to WalletConnect. |
-| `NEXT_PUBLIC_CHAIN_ID` | Checkout chain. `56` is BNB Chain. |
-| `NEXT_PUBLIC_TOKEN_CONTRACT` | ERC-20 the checkout reads and transfers. |
-| `NEXT_PUBLIC_MERCH_WALLET` | Address that receives the store payment. |
-| `NEXT_PUBLIC_GTACAT_USD` | Fallback USD price when the live quote does not answer. |
-| `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | Reown project id. Without it the wallet cannot connect. Allow `localhost` and the production domain. |
-| `NEXT_PUBLIC_VIDEO_CACHE_KEY` | Cache API version for the mp4 files. Empty, `off`, `0`, or `false` turns it off. Any other string is the version: bump it when you replace clips. |
-| `GOOGLE_SHEETS_WEBHOOK` | Apps Script web app (`…/exec`) that receives orders. The reference script ships in the private repo. |
-| `GOOGLE_SHEETS_SECRET` | Shared secret for that script. Do not commit it. |
-
----
-
 ## Source unlock
 
 The Next.js app is not in this repo. The private source unlocks with a **one-time $150** sponsor (not a subscription):
